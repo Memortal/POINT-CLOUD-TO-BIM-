@@ -1,0 +1,21 @@
+{
+  "source": "HoloLens 2 apartment dataset for Scan-to-BIM",
+  "doi": "10.5281/zenodo.24345251",
+  "creators": [
+    "Alejandro Fernández Copóns",
+    "Juan Carlos Navares Vázquez",
+    "Pedro Arias",
+    "Jesus Balado Frias"
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceArchive": "https://zenodo.org/records/24345251/files/apartmentC_HL2_labelled.zip",
+  "archiveMD5": "948f9b0dfa9cc73870a62dcdd183152d",
+  "member": "kitchenRoom.ply",
+  "sourcePoints": 41635,
+  "points": 28223,
+  "processing": "Discarded semantic labels; finite XYZ only; 3 cm voxel means; deterministic cap 40000 points.",
+  "capture": "Real headset-captured meshes sampled by the source authors; not raw laser returns.",
+  "coordinateFrame": "Source levelled Z-up metres; IFC independent unregistered frame in millimetres.",
+  "score": null
+}

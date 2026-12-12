@@ -1,1 +1,164 @@
-[]
+[
+  {
+    "id": "hl2-c-01",
+    "name": "Apartment C / bathRoom1",
+    "path": "real/hl2-c-01",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 15789,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-c-02",
+    "name": "Apartment C / bathRoom2",
+    "path": "real/hl2-c-02",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 18549,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-c-03",
+    "name": "Apartment C / bedRoom1",
+    "path": "real/hl2-c-03",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 4,
+    "score": null
+  },
+  {
+    "id": "hl2-c-04",
+    "name": "Apartment C / bedRoom2",
+    "path": "real/hl2-c-04",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 30505,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-c-05",
+    "name": "Apartment C / corridor",
+    "path": "real/hl2-c-05",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-c-06",
+    "name": "Apartment C / kitchenRoom",
+    "path": "real/hl2-c-06",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 28223,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-c-07",
+    "name": "Apartment C / livingRoom",
+    "path": "real/hl2-c-07",
+    "reference": "real/apartmentC_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-01",
+    "name": "Apartment D / bathRoom1",
+    "path": "real/hl2-d-01",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 29489,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-d-02",
+    "name": "Apartment D / bathRoom2",
+    "path": "real/hl2-d-02",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 9721,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-03",
+    "name": "Apartment D / bedRoom1",
+    "path": "real/hl2-d-03",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-04",
+    "name": "Apartment D / bedRoom2",
+    "path": "real/hl2-d-04",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-d-05",
+    "name": "Apartment D / bedRoom3",
+    "path": "real/hl2-d-05",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-d-06",
+    "name": "Apartment D / corridorRoom",
+    "path": "real/hl2-d-06",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 16798,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-07",
+    "name": "Apartment D / enclosedBalconyRoom",
+    "path": "real/hl2-d-07",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 22119,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-08",
+    "name": "Apartment D / hallRoom",
+    "path": "real/hl2-d-08",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 19944,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-09",
+    "name": "Apartment D / kitchenRoom",
+    "path": "real/hl2-d-09",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 2,
+    "score": null
+  },
+  {
+    "id": "hl2-d-10",
+    "name": "Apartment D / laundryRoom",
+    "path": "real/hl2-d-10",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 15348,
+    "elements": 3,
+    "score": null
+  },
+  {
+    "id": "hl2-d-11",
+    "name": "Apartment D / livingRoom",
+    "path": "real/hl2-d-11",
+    "reference": "real/apartmentD_HL2_reference.ifc",
+    "points": 40000,
+    "elements": 2,
+    "score": null
+  }
+]

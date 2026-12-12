@@ -1,0 +1,54 @@
+{
+  "units": "m",
+  "elements": [
+    {
+      "id": "W1",
+      "type": "Wall",
+      "min": [
+        2.25917,
+        4.32787,
+        0.10744
+      ],
+      "max": [
+        3.7707,
+        4.67583,
+        2.49895
+      ],
+      "support": 867
+    },
+    {
+      "id": "F1",
+      "type": "Floor",
+      "min": [
+        2.29353,
+        3.9831,
+        -0.09256000000000002
+      ],
+      "max": [
+        3.74668,
+        6.17743,
+        0.10744
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "C1",
+      "type": "Ceiling",
+      "min": [
+        2.29353,
+        3.9831,
+        2.49895
+      ],
+      "max": [
+        3.74668,
+        6.17743,
+        2.6489499999999997
+      ],
+      "assumedThickness": true
+    }
+  ],
+  "diagnostics": [
+    "Axis 0: 2 faces, 0 wall pairs",
+    "Axis 1: 4 faces, 1 wall pairs"
+  ]
+}

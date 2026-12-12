@@ -1,0 +1,39 @@
+{
+  "units": "m",
+  "elements": [
+    {
+      "id": "F1",
+      "type": "Floor",
+      "min": [
+        0.27287,
+        1.00596,
+        -0.09964
+      ],
+      "max": [
+        3.73794,
+        3.80225,
+        0.10036
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "C1",
+      "type": "Ceiling",
+      "min": [
+        0.27287,
+        1.00596,
+        2.67828
+      ],
+      "max": [
+        3.73794,
+        3.80225,
+        2.82828
+      ],
+      "assumedThickness": true
+    }
+  ],
+  "diagnostics": [
+    "Axis 0: 2 faces, 0 wall pairs",
+    "Axis 1: 2 faces, 0 wall pairs"
+  ]
+}
