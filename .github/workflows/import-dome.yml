@@ -1,0 +1,40 @@
+name: Import real Diana dome
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/import-dome.py'
+      - '.github/workflows/import-dome.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  dome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy
+      - run: python scripts/import-dome.py
+      - name: Commit measured scan and fitted geometry
+        run: |
+          git config user.name "MEMO data importer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add real/diana-dome
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified Temple of Diana scan and fitted dome surface"
+            git push origin main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
