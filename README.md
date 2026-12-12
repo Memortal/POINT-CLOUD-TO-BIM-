@@ -15,3 +15,7 @@ Aligned single-storey orthogonal walls with both faces, rectangular slabs and ce
 
 ## Regression tests
 node test.js verifies ten scan-only reconstructions, scores, and deterministic exports. It does not validate the IFC schema or Revit behavior.
+
+
+## Real capture library
+See [attribution and importer](real/README.md). Imported room captures are separate from synthetic benchmarks, and have no score until the reference is registered.

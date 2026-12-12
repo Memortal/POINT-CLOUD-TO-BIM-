@@ -1,0 +1,5 @@
+# Real capture dataset
+
+Fernández Copóns, Alejandro; Navares Vázquez, Juan Carlos; Arias, Pedro; Balado Frias, Jesus (2026). HoloLens 2 apartment dataset for Scan-to-BIM. Zenodo. https://doi.org/10.5281/zenodo.24345251. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
+
+The import script downloads the authors' mesh-sampled room PLY point clouds, strips labels and downsamples XYZ to 3 cm voxels with a 40k point cap. Original apartment IFC reference files are preserved. The IFC and point clouds are in different coordinate frames; no registered accuracy score is reported. The current paired-wall algorithm may produce partial or empty models for single-sided captures. Each room has provenance and computed output. No original dataset content is implied to be hosted until the importer succeeds.

@@ -1,0 +1,54 @@
+name: Import real captured rooms
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-real.yml'
+      - 'scripts/import-real.py'
+      - 'scripts/reconstruct-real.js'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: real-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install numpy plyfile
+      - run: python scripts/import-real.py
+      - run: node scripts/reconstruct-real.js
+      - run: node test.js
+      - name: Commit imported captures
+        run: |
+          git config user.name "MEMO data importer"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add real/
+          if ! git diff --cached --quiet; then
+            git commit -m "Import attributed real HoloLens room captures and computed BIM"
+            git push origin main
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-scan-library
+          path: real/
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+        id: config
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.config.outcome == 'success'
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        if: steps.config.outcome == 'success'
