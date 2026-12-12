@@ -1,0 +1,293 @@
+{
+  "units": "m",
+  "elements": [
+    {
+      "id": "hl2-c-01-W1",
+      "type": "Wall",
+      "min": [
+        2.25917,
+        4.32787,
+        0.10744
+      ],
+      "max": [
+        3.7707,
+        4.67583,
+        2.49895
+      ],
+      "support": 867
+    },
+    {
+      "id": "hl2-c-01-F1",
+      "type": "Floor",
+      "min": [
+        2.29353,
+        3.9831,
+        -0.09256000000000002
+      ],
+      "max": [
+        3.74668,
+        6.17743,
+        0.10744
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-01-C1",
+      "type": "Ceiling",
+      "min": [
+        2.29353,
+        3.9831,
+        2.49895
+      ],
+      "max": [
+        3.74668,
+        6.17743,
+        2.6489499999999997
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-02-F1",
+      "type": "Floor",
+      "min": [
+        2.2557,
+        6.58315,
+        -0.09188000000000002
+      ],
+      "max": [
+        3.76021,
+        8.71324,
+        0.10812
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-02-C1",
+      "type": "Ceiling",
+      "min": [
+        2.2557,
+        6.58315,
+        2.51113
+      ],
+      "max": [
+        3.76021,
+        8.71324,
+        2.66113
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-03-W1",
+      "type": "Wall",
+      "min": [
+        4.95293,
+        0.81068,
+        0.08541
+      ],
+      "max": [
+        5.13133,
+        3.40499,
+        2.65583
+      ],
+      "support": 2681
+    },
+    {
+      "id": "hl2-c-03-W2",
+      "type": "Wall",
+      "min": [
+        4.98141,
+        3.33776,
+        0.08541
+      ],
+      "max": [
+        9.78553,
+        3.52585,
+        2.65583
+      ],
+      "support": 5978
+    },
+    {
+      "id": "hl2-c-03-F1",
+      "type": "Floor",
+      "min": [
+        4.87611,
+        0.70329,
+        -0.11459000000000001
+      ],
+      "max": [
+        9.76129,
+        3.51931,
+        0.08541
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-03-C1",
+      "type": "Ceiling",
+      "min": [
+        4.87611,
+        0.70329,
+        2.65583
+      ],
+      "max": [
+        9.76129,
+        3.51931,
+        2.80583
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-04-F1",
+      "type": "Floor",
+      "min": [
+        0.27287,
+        1.00596,
+        -0.09964
+      ],
+      "max": [
+        3.73794,
+        3.80225,
+        0.10036
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-04-C1",
+      "type": "Ceiling",
+      "min": [
+        0.27287,
+        1.00596,
+        2.67828
+      ],
+      "max": [
+        3.73794,
+        3.80225,
+        2.82828
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-05-W1",
+      "type": "Wall",
+      "min": [
+        4.85447,
+        2.59749,
+        0.10181
+      ],
+      "max": [
+        5.06357,
+        12.07588,
+        2.5218
+      ],
+      "support": 9560
+    },
+    {
+      "id": "hl2-c-05-F1",
+      "type": "Floor",
+      "min": [
+        3.69958,
+        2.71212,
+        -0.09819000000000001
+      ],
+      "max": [
+        5.01702,
+        12.07017,
+        0.10181
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-05-C1",
+      "type": "Ceiling",
+      "min": [
+        3.69958,
+        2.71212,
+        2.5218
+      ],
+      "max": [
+        5.01702,
+        12.07017,
+        2.6717999999999997
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-06-W1",
+      "type": "Wall",
+      "min": [
+        0.3041,
+        11.49932,
+        0.11786
+      ],
+      "max": [
+        3.69437,
+        11.76039,
+        2.68615
+      ],
+      "support": 3083
+    },
+    {
+      "id": "hl2-c-06-F1",
+      "type": "Floor",
+      "min": [
+        0.81506,
+        9.46483,
+        -0.08214
+      ],
+      "max": [
+        3.72932,
+        11.54471,
+        0.11786
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-06-C1",
+      "type": "Ceiling",
+      "min": [
+        0.81506,
+        9.46483,
+        2.68615
+      ],
+      "max": [
+        3.72932,
+        11.54471,
+        2.83615
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-07-F1",
+      "type": "Floor",
+      "min": [
+        4.84595,
+        3.62702,
+        -0.12407000000000001
+      ],
+      "max": [
+        10.43317,
+        7.02458,
+        0.07593
+      ],
+      "assumedThickness": true
+    },
+    {
+      "id": "hl2-c-07-C1",
+      "type": "Ceiling",
+      "min": [
+        4.84595,
+        3.62702,
+        2.65433
+      ],
+      "max": [
+        10.43317,
+        7.02458,
+        2.8043299999999998
+      ],
+      "assumedThickness": true
+    }
+  ],
+  "diagnostics": [
+    "Combined independently reconstructed room models in the dataset's shared scan coordinate frame; no reference geometry used. Partial geometry only; no merging or registration to reference IFC."
+  ]
+}
