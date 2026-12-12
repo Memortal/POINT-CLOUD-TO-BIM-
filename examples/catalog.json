@@ -1,0 +1,112 @@
+[
+  {
+    "id": "01",
+    "name": "Office",
+    "points": 2957,
+    "reference": 8,
+    "reconstructed": 8,
+    "score": 96.62,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "02",
+    "name": "Research lab",
+    "points": 6495,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 93.93,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "03",
+    "name": "Medical clinic",
+    "points": 5695,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 98.84,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "04",
+    "name": "Warehouse",
+    "points": 10803,
+    "reference": 8,
+    "reconstructed": 8,
+    "score": 92.52,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "05",
+    "name": "School wing",
+    "points": 8228,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 98.06,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "06",
+    "name": "Showroom",
+    "points": 7941,
+    "reference": 9,
+    "reconstructed": 9,
+    "score": 92.96,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "07",
+    "name": "Apartment",
+    "points": 4023,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 94.93,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "08",
+    "name": "Data center",
+    "points": 10205,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 97.9,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "09",
+    "name": "Hotel corridor",
+    "points": 8581,
+    "reference": 14,
+    "reconstructed": 11,
+    "score": 85.27,
+    "missing": 3,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  },
+  {
+    "id": "10",
+    "name": "Industrial workshop",
+    "points": 17670,
+    "reference": 10,
+    "reconstructed": 10,
+    "score": 94.64,
+    "missing": 0,
+    "extra": 0,
+    "source": "Synthetic, seeded geometry and noisy sampled surfaces"
+  }
+]
