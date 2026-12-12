@@ -1,0 +1,2 @@
+# Topology-first reconstruction
+The seven existing scan-only floor extents are quantized on a 100 mm grid. Narrow gaps are closed along axes, with one owner per cell. Exterior and internal wall centerlines are extracted from ownership edges. Gross partition is exact by construction; not a verified surveyed envelope. Native Revit wall, floor and room generator is untested. Opening, column and contents classification pending. Source: CC BY 4.0 HoloLens apartment dataset, https://zenodo.org/records/24345251.
