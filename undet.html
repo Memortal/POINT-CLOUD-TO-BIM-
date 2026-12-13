@@ -16,10 +16,10 @@ let gl,program,buffer=null,count=0,bounds=null,loaded=null,busy=false,scale=1,ce
 for(let axis of ["x","y","z"]){let r=document.createElement("div");r.innerHTML='<label>'+axis.toUpperCase()+' min <input type="number" step="any" id="'+axis+'0"></label><label>max <input type="number" step="any" id="'+axis+'1"></label>';$("cropFields").append(r)}
 function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 function init(){gl=canvas.getContext("webgl",{antialias:false,depth:true,alpha:false,preserveDrawingBuffer:false});if(!gl)throw Error("WebGL unavailable. Enable browser hardware acceleration.");program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`
-attribute vec3 p; uniform vec3 center, right, up, forward, lo, hi; uniform vec2 factor, pan; uniform float depth, size; varying float z; varying float visible;
+attribute vec3 p; uniform vec3 center, right, up, forward, lo, hi; uniform vec2 factor, pan; uniform float depth, size; varying mediump float z; varying mediump float visible;
 void main(){vec3 q=p-center;visible=all(greaterThanEqual(p,lo))&&all(lessThanEqual(p,hi))?1.0:0.0;z=clamp((p.z-lo.z)/max(.001,hi.z-lo.z),0.,1.);gl_Position=visible>0.5?vec4(dot(q,right)*factor.x+pan.x,dot(q,up)*factor.y+pan.y,clamp(dot(q,forward)*depth,-.999,.999),1.):vec4(2.,2.,2.,1.);gl_PointSize=size;}
 `));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
-precision mediump float; varying float z; varying float visible;
+precision mediump float; varying mediump float z; varying mediump float visible;
 void main(){if(visible<.5)discard;vec3 c=mix(vec3(.20,.65,.92),vec3(.58,.94,.57),smoothstep(0.,.65,z));c=mix(c,vec3(1.,.91,.39),smoothstep(.65,1.,z));gl_FragColor=vec4(c,1.);}
 `));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.clearColor(.055,.09,.12,1)}
 function queue(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
