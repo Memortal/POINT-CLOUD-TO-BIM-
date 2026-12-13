@@ -5,3 +5,4 @@ ifcopenshell==0.9.0.post1
 plyfile
 laspy[lazrs]
 pye57
+py7zr>=1.0,<2
