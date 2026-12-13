@@ -29,7 +29,7 @@ python serve.py
 
 Open http://127.0.0.1:8000/ for editing. The service caches preprocessing and rebuilds downstream geometry. Use python build.py --review review.json --out revised then python export_ifc.py revised.json (revised-auto.json for unlabeled). Reviews use geometric anchors and IDs. Topology changes can invalidate earlier decisions. Review them again before authoring. A protected lock system is not implemented. Original downloads stay on the baseline. Run python smoke.py with Playwright and a Playwright Chromium installation for browser checks.
 
-For a new levelled cloud run python build.py survey.laz --scale 1 --out survey. Single files use automatic mode. Multiple files assume one seed per capture unless --auto. Units are metres after scaling. XYZ and PTS are whitespace separated. PLY, LAS/LAZ and E57 have readers but only repository XYZ is benchmarked. Crop large data before loading. The browser dashboard is configured for Apartment C. Never overwrite its files with a custom run.
+For a new levelled cloud run python build.py survey.laz --scale 1 --out survey. Single files use automatic mode. Multiple files assume one seed per capture unless --auto. Units are metres after scaling. XYZ and PTS are whitespace separated. PLY, LAS/LAZ and E57 have readers but only repository XYZ is benchmarked. The other readers pass coordinate round trips on the first 15,789-point capture. Crop large data before loading. The browser dashboard is configured for Apartment C. Never overwrite its files with a custom run.
 
 ## Revit 2027
 

@@ -16,7 +16,7 @@ def read(path):
         import pye57
         f=pye57.E57(str(path))
         return np.vstack([np.column_stack([d['cartesian'+k] for k in 'XYZ'])
-                          for d in map(f.read_scan,range(f.scan_count))])
+                          for d in (f.read_scan(i,ignore_missing_fields=True) for i in range(f.scan_count))])
     with open(path) as f:
         skip=int(len(f.readline().split())==1)
     return np.loadtxt(path,usecols=(0,1,2),skiprows=skip)

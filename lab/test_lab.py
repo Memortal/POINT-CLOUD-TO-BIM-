@@ -53,3 +53,25 @@ for auto in (False,True):
             except ValueError:continue
             raise AssertionError('Bad partition passed')
 print('Topology, evidence, edits and blind regression passed')
+
+# Use one real room for format round trips. No independent format benchmark implied.
+import laspy,pye57,plyfile
+from ingest import read
+q=read('../real/hl2-c-01/scan.xyz')
+with tempfile.TemporaryDirectory() as folder:
+    base=Path(folder)/'capture'
+    np.savetxt(base.with_suffix('.pts'),q,header=str(len(q)),comments='')
+    las=laspy.create()
+    las.header.scales=np.array([.00001]*3)
+    las.x,las.y,las.z=q.T
+    for ext in ['.las','.laz']:
+        las.write(base.with_suffix(ext))
+    a=np.empty(len(q),dtype=[(k,'f8') for k in 'xyz'])
+    for k,c in zip('xyz',q.T):a[k]=c
+    plyfile.PlyData([plyfile.PlyElement.describe(a,'vertex')]).write(str(base.with_suffix('.ply')))
+    obj=pye57.E57(str(base.with_suffix('.e57')),mode='w')
+    obj.write_scan_raw({'cartesian'+k:c.copy() for k,c in zip('XYZ',q.T)})
+    obj.close()
+    for path in sorted(Path(folder).glob('capture.*')):
+        assert np.allclose(read(path),q,atol=1e-5,rtol=0)
+        print(path.suffix,len(q),'points verified')
