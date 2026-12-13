@@ -1,0 +1,6 @@
+<RevitAddIns><AddIn Type="Command">
+<Text>MEMO Apartment C</Text>
+<Assembly>MEMO-C\Memo.dll</Assembly>
+<AddInId>45B6673C-D432-4987-892A-F3BAB9A6A517</AddInId>
+<FullClassName>Memo.Apartment</FullClassName><VendorId>MEMO</VendorId>
+</AddIn></RevitAddIns>

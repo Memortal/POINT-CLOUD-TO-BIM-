@@ -1,0 +1,27 @@
+name: Compile Apartment C for Revit 2027
+on:
+  push:
+    branches: [main]
+    paths: ['lab/revit/**', 'lab/model.json', '.github/workflows/revit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - working-directory: lab/revit
+        run: |
+          dotnet build Memo.csproj -c Release -p:ReferenceBuild=true
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          mkdir package
+          Copy-Item bin/Release/net10.0-windows/Memo.dll, Setup.cmd, ApartmentC.addin, ReadMe.txt package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MEMO-Apartment-C-Revit-2027
+          path: lab/revit/package/
+          if-no-files-found: error
