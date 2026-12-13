@@ -22,7 +22,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path=='/health-recon':
             if self.headers.get('Host')!='127.0.0.1:8000':return self.send_error(403)
-            return self.reply(b'{"undet":true}')
+            return self.reply(b'{"undet":true,"multistorey":true}')
         super().do_GET()
     def do_POST(self):
         if self.headers.get('Origin')!=ORIGIN or self.headers.get('Host')!='127.0.0.1:8000':
@@ -36,6 +36,31 @@ class Handler(SimpleHTTPRequestHandler):
                 if not .06<=req['step']<=.2 or not .1<=req['gap']<=.8:raise ValueError('Check cell and gap values')
                 out=reconstruct(data,req['mode']=='auto',req['step'],req['gap'],req)
                 return self.reply(json.dumps(out,default=lambda a:a.item(),allow_nan=False).encode())
+            if url.path=='/convert-multistorey':
+                if not 0<length<=1500000000:raise ValueError('File exceeds 1.5 GB limit')
+                req=parse_qs(url.query)
+                names={'grid.pts':'Grid.pts','gridskelet.coordpts':'GridSkelet.coordpts'}
+                name=names.get(req['name'][0].lower())
+                if name is None or req.get('interior')!=['yes']:raise ValueError('Supported file and confirmed interior coverage required')
+                scale=float(req['scale'][0]);crop=[float(x) for x in req['crop'][0].split(',')]
+                levels=[float(x) for x in req['levels'][0].split(',')];cap=int(req['cap'][0])
+                if len(crop)!=6 or not 1e-6<=scale<=1e6:raise ValueError('Invalid crop or scale')
+                from multistorey import run
+                with TemporaryDirectory(prefix='memo-multistorey-') as tmp:
+                    root=Path(tmp);raw=root/name
+                    with raw.open('wb') as f:
+                        left=length
+                        while left:
+                            chunk=self.rfile.read(min(left,1024*1024))
+                            if not chunk:raise ValueError('Incomplete file upload')
+                            f.write(chunk);left-=len(chunk)
+                    result=root/'result'
+                    run(raw,crop,levels,scale,result,cap)
+                    bundle=root/'building.zip'
+                    with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
+                        for p in result.rglob('*'):
+                            if p.is_file():z.write(p,p.relative_to(result))
+                    return self.reply(bundle.read_bytes(),kind='application/zip')
             if url.path=='/convert-undet':
                 if not 0<length<=1500000000:raise ValueError('File exceeds 1.5 GB limit')
                 req=parse_qs(url.query)
