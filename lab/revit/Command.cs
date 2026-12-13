@@ -92,7 +92,7 @@ public class Command : IExternalCommand {
             foreach(var r in Of("Room")){
                 var p=P(r.GetProperty("location"));
                 var room=doc.Create.NewRoom(level,new UV(p.X,p.Y));
-                room.Number=S(r,"id");room.Name=S(r,"name");room.UnboundedHeight=Ft(height);
+                room.Number=S(r,"id");room.Name=S(r,"name");room.UpperLimit=level;room.LimitOffset=Ft(height);
                 doc.Regenerate();
                 if(room.Area<=0)throw new InvalidOperationException("Unenclosed "+room.Number);
                 report.Add($"{room.Number}   {room.Area*.09290304:F2} m²");

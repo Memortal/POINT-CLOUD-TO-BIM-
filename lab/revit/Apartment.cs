@@ -88,7 +88,7 @@ public class Apartment : IExternalCommand {
                 var p=Point(r.GetProperty("location"));
                 var room=doc.Create.NewRoom(level,new UV(p.X,p.Y));
                 room.Name=r.GetProperty("name").GetString();room.Number=Id(r);
-                room.UnboundedHeight=F(height);doc.Regenerate();
+                room.UpperLimit=level;room.LimitOffset=F(height);doc.Regenerate();
                 if(room.Area<=0)throw new InvalidOperationException(room.Number+" is unenclosed");
                 notes.Add(room.Number+"  "+(room.Area*.09290304).ToString("F2")+" m²");
             }
