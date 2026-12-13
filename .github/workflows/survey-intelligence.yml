@@ -1,0 +1,31 @@
+name: Survey intelligence validation
+on:
+  push:
+    paths: ['undet.html','lab/survey-*.js','lab/multistorey.py','lab/test_multistorey.py','lab/serve.py','.github/workflows/survey-intelligence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "numpy>=2,<3" "scipy>=1.14,<2" "shapely>=2.1,<3" ifcopenshell==0.9.0.post1
+      - run: python -m unittest -v test_multistorey test_undet
+        working-directory: lab
+      - run: python -m py_compile lab/serve.py lab/multistorey.py
+      - run: |
+          node <<'JS'
+          const assert=require('node:assert/strict'), fs=require('node:fs');
+          const E=require('./lab/survey-evidence.js');
+          let cells=new Map();
+          for(let x of [0,1,2,10,11,12])for(let y of [0,1,2])cells.set(x+','+y,{x,y,min:0,max:6,count:50,bands:new Set(Array.from({length:12},(_,i)=>i))});
+          let cs=E.components(cells);assert.equal(cs.length,2);
+          let bins=Array.from({length:65},(_,i)=>({bin:i,count:[0,30,60].includes(i)?1000:40,cells:[0,30,60].includes(i)?50:10}));
+          let es=E.elevationCandidates(bins);assert.equal(es.length,3);
+          assert.equal(E.graph(es,{},cs[0].bounds).nodes.length,6);
+          for(const m of fs.readFileSync('undet.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);
+          JS
