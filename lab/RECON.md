@@ -54,3 +54,10 @@ No credentials or cloud RVT service are configured.
    schedules, counts, room enclosure and hosted opening geometry.
 6. Hold out buildings; publish per-category precision, recall, geometry error,
    time and operator interventions, with no claim until independently measured.
+
+## Build 02
+```sh
+python recon_v2.py --iterations 2 --topology-iterations 2 --out recon-v2
+python export_ifc.py recon-v2.json
+```
+Load the graph then its matching report. SHA-256 identifies the report's exact graph bytes. Optional CI benchmark JSON displays the before/after metrics using a frozen baseline registration. The original viewer now links to RECON Lab. Room merge candidates are evaluated using shared-wall occupancy and geometric loss, with a gross area guard; they remain inferred. Opening diagnostics are not confirmed voids or approved native families. The current workflow validates against Apartment C only. No direct RVT, multilevel or curved element export is implemented by this increment.
