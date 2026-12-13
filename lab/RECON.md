@@ -1,0 +1,63 @@
+# MEMO RECON — research build 01
+
+## Open the evidence workstation
+Serve the repository from its root with `python -m http.server 8000` and open
+http://localhost:8000/recon.html. The existing index remains unchanged. On a
+Pages deployment the same relative URL works. The workstation displays the
+actual stored Apartment C graph and survey points, not an invented scan.
+Baseline reference metrics are shown only for baseline graphs.
+
+## Reconstruct and optimize
+From lab, in the existing Python environment:
+```sh
+python -m unittest -v test_recon
+python recon.py --iterations 3 --out recon-result
+python export_ifc.py recon-result.json
+```
+Load recon-result.json and recon-result-report.json in the workstation.
+For your own already registered metric survey:
+```sh
+python recon.py /path/to/survey.xyz --out survey-recon
+```
+The geometry engine does not read the reference IFC. Existing comparison tools
+remain separate; adapt their registration to a held-out building before making
+external accuracy claims. Report/graph pairs must come from the same run.
+The custom graph upload does not yet display its raw cloud.
+
+## What this increment implements
+- Existing automatic spatial partition and wall/opening hypotheses.
+- Candidate shared coordinate corrections from paired wall face evidence.
+- Fixed scan sample, finite face residual and model-to-scan proximity objective.
+- Reject invalid partitions, changing room count and excessive gross area drift.
+- Candidate decision trace, topology and host audit, horizontal mode candidates.
+- Exploratory circle and sphere least-squares fits with alternate point validation.
+- Four-view evidence workstation, graph inspector and graph download.
+- Regression tests and CI configuration for an actual Apartment C optimization.
+
+## Release gates
+This is single-level orthogonal authoring, not a general multistory or heritage
+reconstructor. Face samples ignore occlusion, visibility and opening voids.
+The score is in-sample because candidate generation uses the entire capture.
+Primitive fits are diagnostic and must not be authored as confirmed domes or
+columns. Automatic opening improvements, floor-to-floor segmentation, stair
+inference, verified structural grids, regional primitive fitting, actual RVT
+generation, Revit drawings and held-out benchmarks remain release gates.
+Existing Revit command needs an installed runtime and verified families.
+No credentials or cloud RVT service are configured.
+
+## Next measurable experiments
+1. Blind corridor merge/split search with independent room reference scoring.
+2. Opening visibility model and precision/recall on multiple real buildings.
+3. Multi-level segmentation and vertical topology; stair/column/grid constraints.
+4. Segment curved surfaces before competing plane/cylinder/sphere fits.
+5. Author native elements using Revit runtime; compare resulting native
+   schedules, counts, room enclosure and hosted opening geometry.
+6. Hold out buildings; publish per-category precision, recall, geometry error,
+   time and operator interventions, with no claim until independently measured.
+
+## Build 02
+```sh
+python recon_v2.py --iterations 2 --topology-iterations 2 --out recon-v2
+python export_ifc.py recon-v2.json
+```
+Load the graph then its matching report. SHA-256 identifies the report's exact graph bytes. Optional CI benchmark JSON displays the before/after metrics using a frozen baseline registration. The original viewer now links to RECON Lab. Room merge candidates are evaluated using shared-wall occupancy and geometric loss, with a gross area guard; they remain inferred. Opening diagnostics are not confirmed voids or approved native families. The current workflow validates against Apartment C only. No direct RVT, multilevel or curved element export is implemented by this increment.

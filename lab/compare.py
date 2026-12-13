@@ -57,9 +57,9 @@ def score(A,B,match):
     return dict(reconstructed=A,reference=B,matched=n,falsePositive=A-n,missing=B-n,
                 precision=n/A if A else None,recall=n/B if B else None,f1=2*n/(A+B) if A+B else None)
 
-def compare(model):
+def compare(model, fixed_transform=None, reference_path='../real/apartmentC_HL2_reference.ifc'):
     def group(k):return [a for a in model['nodes'] if a['category']==k]
-    ref=extract('../real/apartmentC_HL2_reference.ifc')
+    ref=extract(reference_path)
     def original(cat):return [a[2] for a in ref if a[0]==cat]
     rooms=group('Room')
     gross=[s.Polygon(a['loops'][0],a['loops'][1:]) for a in rooms]
@@ -69,7 +69,7 @@ def compare(model):
     net=[a.difference(band) for a in gross]
     src=s.union_all(original('Space'))
     dst=s.union_all(net)
-    matrix,loss=register(src,dst)
+    matrix,loss=register(src,dst) if fixed_transform is None else (fixed_transform, None)
     ref=[(cat,name,affine_transform(p,matrix),z,t) for cat,name,p,z,t in ref]
     base=min(z for c,_,_,z,t in ref if c=='Space')
     mapped=[dict(category=c,name=name,loops=[rings(r) for r in s.get_parts(p)],bottom=z-base,top=t-base) for c,name,p,z,t in ref]
