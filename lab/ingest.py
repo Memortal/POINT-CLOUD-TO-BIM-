@@ -5,6 +5,13 @@ from scipy.spatial import cKDTree
 
 def read(path):
     ext=Path(path).suffix.lower()
+    from undet import layout,read_binary,read_archive
+    if ext in ('.7z','.zip'):
+        return read_archive(path)
+    if layout(path):
+        return read_binary(path)
+    if ext=='.coordpts':
+        raise ValueError('Unknown coordinate database layout; expected GridSkelet.coordpts')
     if ext=='.ply':
         from plyfile import PlyData
         d=PlyData.read(str(path))['vertex']
