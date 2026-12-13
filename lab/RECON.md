@@ -61,3 +61,16 @@ python recon_v2.py --iterations 2 --topology-iterations 2 --out recon-v2
 python export_ifc.py recon-v2.json
 ```
 Load the graph then its matching report. SHA-256 identifies the report's exact graph bytes. Optional CI benchmark JSON displays the before/after metrics using a frozen baseline registration. The original viewer now links to RECON Lab. Room merge candidates are evaluated using shared-wall occupancy and geometric loss, with a gross area guard; they remain inferred. Opening diagnostics are not confirmed voids or approved native families. The current workflow validates against Apartment C only. No direct RVT, multilevel or curved element export is implemented by this increment.
+
+## Undet project import
+Open undet.html and select an extracted Index/Grid.pts (24-byte records) or GridSkelet.coordpts (12-byte packed little-endian XYZ). Browser preview/export runs locally. The full Grid.pts in the tested Office building archive contained 12,248,488 records; the skeleton contained 7,978,272. Both had identical bounding extents and finite coordinates. This is an experimentally inferred layout, not a vendor format specification. Unknown attribute fields are ignored. The source archive is not published.
+
+From lab, after installing requirements:
+```sh
+python -m unittest -v test_undet
+python undet.py "/path/Office building.7z" --out office.xyz --limit 500000
+# Crop a single storey before reconstruction; choose actual bounds in source units.
+python undet.py "/path/Index/Grid.pts" --crop xmin ymin zmin xmax ymax zmax --out storey.xyz
+python recon_v2.py storey.xyz --out office-storey
+```
+Replace crop placeholders with measured numbers. Direct archive read in ingest also works for the supported layout, with a 500,000-point cap. The py7zr archive route is not verified against this archive in CI; local extraction was verified with libarchive. Full-building multi-level authoring, scanner poses, intensity, panoramas and proprietary non-coordinate formats remain unsupported. Confirm source units; use --scale when necessary.
