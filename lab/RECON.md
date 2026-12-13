@@ -74,3 +74,13 @@ python undet.py "/path/Index/Grid.pts" --crop xmin ymin zmin xmax ymax zmax --ou
 python recon_v2.py storey.xyz --out office-storey
 ```
 Replace crop placeholders with measured numbers. Direct archive read in ingest also works for the supported layout, with a 500,000-point cap. The py7zr archive route is not verified against this archive in CI; local extraction was verified with libarchive. Full-building multi-level authoring, scanner poses, intensity, panoramas and proprietary non-coordinate formats remain unsupported. Confirm source units; use --scale when necessary.
+
+## Full-resolution scan viewer and conversion
+The updated undet.html draws all coordinate records in a single GPU buffer (12 bytes per point; 12,248,488 records require about 147 MB for position data alone). Orbit, zoom, orthographic plan/elevation and XYZ clipping do not decimate the source. Hardware acceleration and sufficient GPU memory are required.
+
+To enable the conversion button, use a local checkout. From lab:
+```sh
+python -m pip install -r requirements.txt
+python serve.py
+```
+Open http://127.0.0.1:8000/undet.html, load Grid.pts, enter explicit crop bounds in metres for one storey, and choose Reconstruct. The loopback endpoint crops the source before sampling, runs the existing optimizer and topology checks, validates IFC geometry, and returns model.ifc, model.json and report.json. Open IFC in Revit or use the existing Revit 2027 native authoring add-in with model.json (see lab/README.md). This is not direct RVT generation. The office exterior capture does not establish concealed interior walls or room layout; do not treat inferred reconstruction as survey truth. Full-building multi-level conversion remains unimplemented. The public static site is viewer-only. The new endpoint and GPU viewer still require end-to-end testing.
