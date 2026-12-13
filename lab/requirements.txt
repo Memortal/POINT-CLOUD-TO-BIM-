@@ -1,0 +1,7 @@
+numpy>=2.0,<3
+scipy>=1.14,<2
+shapely>=2.1,<3
+ifcopenshell==0.9.0.post1
+plyfile
+laspy[lazrs]
+pye57

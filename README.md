@@ -1,3 +1,9 @@
+# Apartment C reconstruction
+
+[Current viewer](https://memortal.github.io/POINT-CLOUD-TO-BIM-/) · [Setup, Revit, methods and benchmark](lab/README.md) · [IFC4](lab/model.ifc) · [Accuracy](lab/report.json)
+
+The notes below describe the original experiments.
+
 # MEMO Scan → BIM Lab
 
 Static browser research prototype. Site: https://memortal.github.io/POINT-CLOUD-TO-BIM-/ (requires Pages enabled). Locally clone and run python -m http.server 8000, then visit http://localhost:8000.
