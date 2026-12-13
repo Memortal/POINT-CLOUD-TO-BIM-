@@ -10,6 +10,7 @@ const pct=x=>x==null?'—':(100*x).toFixed(1)+'%'
 const group=k=>model.nodes.filter(v=>groups[k]?.includes(v.category)||v.category===k)
 const props=obj=>Object.entries(obj).map(([k,v])=>'<div>'+k+'<em>'+num(v)+'</em></div>').join('')
 const worker=new Worker('lab/cloud.js')
+worker.onerror=()=>{$('status').textContent='Scan worker failed. Reload to retry.'}
 worker.onmessage=({data})=>{
  if(data.error){$('status').textContent=data.error;return}
  points=data;$('status').textContent=points.reduce((n,a)=>n+a.length/3,0).toLocaleString('en-US')+' points loaded · metres';draw()

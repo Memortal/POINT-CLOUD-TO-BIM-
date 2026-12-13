@@ -8,6 +8,7 @@ with sync_playwright() as p:
     t.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
     t.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8000/')
     t.wait_for_function("document.querySelector('#status').textContent.includes('213,066')",timeout=60000)
+    assert 220<t.locator('canvas').bounding_box()['height']<800
     t.screenshot(path='/tmp/screen.png')
     for i in range(8):t.locator('#timeline button').nth(i).click()
     for k in 'plan front section iso persp fit scan ref solo solo measure'.split():t.click('#'+k)
