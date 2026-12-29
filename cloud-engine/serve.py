@@ -10,3 +10,8 @@ app.mount("/previews",StaticFiles(directory=root),name="previews")
 @app.get("/health")
 def health():
     return {"status":"ok","manifest_ready":(root/"manifest.json").exists()}
+
+from fastapi.responses import FileResponse
+@app.get('/')
+def viewer():
+    return FileResponse(Path(__file__).with_name('viewer.html'))
