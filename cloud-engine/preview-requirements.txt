@@ -1,0 +1,5 @@
+-r requirements.txt
+numpy>=1.26,<3
+pye57>=0.4,<1
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
