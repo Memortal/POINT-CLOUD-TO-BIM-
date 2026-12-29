@@ -1,0 +1,7 @@
+.env
+*.e57
+*.rcs
+*.part
+credentials*.json
+/data/
+/output/
